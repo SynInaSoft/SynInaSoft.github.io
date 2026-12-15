@@ -52,12 +52,20 @@
     <h3>사용 통계 (익명)</h3>
     <p>앱을 열었는지, 결제 화면을 열었는지, 구매·복원을 시작했는지와 그 결과(성공·실패·취소)를 PostHog 서비스로 보냅니다. 함께 가는 정보는 앱이 만든 익명 기기 ID, 앱 버전, 운영체제, 기기의 언어·지역 설정, 구매가 성공했을 때의 가격·통화·스토어 종류입니다. 이름·연락처 같은 신원 정보와 출석 데이터는 보내지 않고, IP로 위치를 추정하지 않도록 설정했습니다. 이 기록은 결제 문제를 찾고 고치는 데와 앱을 개선하는 데만 씁니다.</p>
 
+    <h3>오류 보고 (1.2.2 버전부터)</h3>
+    <p>앱에서 오류가 나면 Sentry 서비스로 오류 보고를 보냅니다. 오류 종류와 발생한 코드 위치, 앱 버전, 기기 모델, 운영체제 버전, 메모리와 배터리 같은 기기 상태가 들어갑니다. 오류 문장은 지우고 보냅니다. 화면 사진과 터치 기록은 보내지 않으며, 출석 데이터는 오류 보고에 담지 않도록 설정했습니다. 어느 기기에서 난 오류인지 구분하는 ID도 넣지 않습니다. IP 주소는 통신 중에 서버로 전달되지만 Sentry에 저장하지 않도록 설정했습니다. 이 기록은 오류를 찾아 고치는 데만 씁니다.</p>
+
+    <h3>앱 업데이트 확인</h3>
+    <p>앱은 새 업데이트가 있는지 Expo 서버에 물어봅니다. 이때 앱을 설치한 뒤 임의로 만든 설치 ID, 운영체제 종류, 앱 버전, 업데이트 번호가 전달되고 IP 주소도 요청 기록에 남습니다. 앱이 시작하다 꺼진 적이 있으면 그 오류 내용(최대 1,024자)도 다음 확인 때 함께 갑니다. 이 정보는 업데이트를 전달하고, 업데이트가 잘 설치되었는지 확인하는 데 씁니다.</p>
+
     <h2>2. 정보의 이용 목적</h2>
     <ul>
       <li>출석 관리 기능 제공(기기 내 처리)</li>
       <li>서비스 운영</li>
       <li>Pro 구매 처리 및 구매 복원</li>
       <li>결제 오류 파악 및 앱 개선(익명 사용 통계)</li>
+      <li>앱 오류의 원인 파악과 수정(오류 보고)</li>
+      <li>앱 업데이트 전달</li>
     </ul>
 
     <h2>3. 제3자 서비스</h2>
@@ -65,12 +73,15 @@
     <ul>
       <li>RevenueCat — <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></li>
       <li>PostHog(익명 사용 통계) — <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog Privacy Policy</a></li>
+      <li>Sentry(오류 보고, 운영사 Functional Software, Inc.) — <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry Privacy Policy</a></li>
+      <li>Expo(앱 업데이트, 운영사 650 Industries, Inc.) — <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo Privacy Policy</a></li>
       <li>Apple App Store — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 개인정보처리방침</a></li>
       <li>Google Play 결제 — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a></li>
     </ul>
+    <p>PostHog와 Sentry로 보내는 정보는 미국에 있는 서버에서 처리합니다.</p>
 
     <h2>4. 보관 및 삭제</h2>
-    <p>출석 데이터는 이용자 기기에 보관되며, 앱 삭제 또는 앱 내 초기화로 삭제할 수 있습니다. 결제 관련 정보의 보관은 각 제3자 서비스의 정책을 따릅니다.</p>
+    <p>출석 데이터는 이용자 기기에 보관되며, 앱 삭제 또는 앱 내 초기화로 삭제할 수 있습니다. 결제 관련 정보의 보관은 각 제3자 서비스의 정책을 따릅니다. 오류 보고는 Sentry에 최대 90일 동안 보관됩니다. 업데이트 확인 기록의 보관은 Expo의 정책을 따릅니다.</p>
 
     <h2>5. 아동 개인정보</h2>
     <p>앱은 교사·지도자 등 성인 이용자가 출석을 관리하기 위한 도구입니다. 앱은 아동으로부터 직접 개인정보를 수집하지 않습니다. 이용자가 입력하는 명단은 이용자가 관리하는 자료입니다.</p>
@@ -107,24 +118,35 @@
     <h3>Usage statistics (anonymous)</h3>
     <p>The App sends PostHog a record of whether you opened the App, opened the purchase screen, started a purchase or restore, and how it ended (success, failure or cancel). It includes an anonymous device ID created by the App, the app version, the operating system, your device's language and region settings, and, for a successful purchase, the price, currency and store. No names, contact details or attendance data are sent, and IP-based location lookup is turned off. These records are used only to find and fix purchase problems and to improve the App.</p>
 
+    <h3>Error reports (version 1.2.2 and later)</h3>
+    <p>When the App runs into an error, it sends an error report to Sentry. The report has the type of error and where in the code it happened, the app version, the device model, the OS version, and device state such as memory and battery. The error message itself is removed before sending. Screenshots and touch history are not sent, and the App is set up to keep attendance data out of error reports. The report has no ID that tells us which device it came from. Your IP address reaches the server during the connection, but we have set Sentry not to store it. We use these records only to find and fix errors.</p>
+
+    <h3>Checking for app updates</h3>
+    <p>The App asks Expo's server whether a new update is available. The request has a random installation ID created after you install the App, the type of operating system, the app version and the update number. Your IP address is also kept in the request record. If the App closed because of an error while starting, that error text (up to 1,024 characters) goes with the next check. This information is used to deliver updates and to see whether they installed correctly.</p>
+
     <h2>2. How Information Is Used</h2>
     <ul>
       <li>Providing attendance features (processed on device)</li>
       <li>Operating the service</li>
       <li>Processing Pro purchases and restores</li>
       <li>Finding and fixing purchase errors and improving the App (anonymous usage statistics)</li>
+      <li>Finding and fixing app errors (error reports)</li>
+      <li>Delivering app updates</li>
     </ul>
 
     <h2>3. Third-Party Services</h2>
     <ul>
       <li>RevenueCat — <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></li>
       <li>PostHog (anonymous usage statistics) — <a href="https://posthog.com/privacy" target="_blank" rel="noopener">PostHog Privacy Policy</a></li>
+      <li>Sentry (error reports, operated by Functional Software, Inc.) — <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry Privacy Policy</a></li>
+      <li>Expo (app updates, operated by 650 Industries, Inc.) — <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo Privacy Policy</a></li>
       <li>Apple App Store — <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
       <li>Google Play Billing — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
     </ul>
+    <p>Information sent to PostHog and Sentry is processed on servers in the United States.</p>
 
     <h2>4. Retention & Deletion</h2>
-    <p>Attendance data is kept on your device and can be removed by deleting the App or resetting data within the App. Retention of purchase data follows each third party's policy.</p>
+    <p>Attendance data is kept on your device and can be removed by deleting the App or resetting data within the App. Retention of purchase data follows each third party's policy. Error reports are kept in Sentry for up to 90 days. Expo's policy applies to how long update check records are kept.</p>
 
     <h2>5. Children's Privacy</h2>
     <p>The App is a tool for adults (teachers/coaches) to manage attendance. The App does not knowingly collect personal information directly from children. Rosters you enter are data you manage.</p>
