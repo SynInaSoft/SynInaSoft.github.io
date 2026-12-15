@@ -50,14 +50,14 @@
     <p>Pro 기능 구매는 iPhone·iPad에서는 Apple App Store, Android에서는 Google Play 결제를 통해 처리되며, 구매·복원 상태 관리를 위해 RevenueCat 서비스를 사용합니다. 결제 정보(카드번호 등)는 Apple 또는 Google이 처리하며 개발자는 이를 수집·저장하지 않습니다. 구매 상태 확인을 위해 익명 식별자 등 최소한의 정보가 처리될 수 있습니다.</p>
 
     <h3>사용 통계 (익명)</h3>
-    <p>결제 화면을 열었는지, 구매·복원을 시작했는지와 그 결과(성공·실패·취소)를 PostHog 서비스로 보냅니다. 함께 가는 정보는 앱이 만든 익명 기기 ID, 앱 버전, 운영체제, 기기의 지역 설정입니다. 이름·연락처 같은 신원 정보와 출석 데이터는 보내지 않고, IP로 위치를 추정하지 않도록 설정했습니다. 이 기록은 결제 문제를 찾고 고치는 데만 씁니다.</p>
+    <p>앱을 열었는지, 결제 화면을 열었는지, 구매·복원을 시작했는지와 그 결과(성공·실패·취소)를 PostHog 서비스로 보냅니다. 함께 가는 정보는 앱이 만든 익명 기기 ID, 앱 버전, 운영체제, 기기의 언어·지역 설정, 구매가 성공했을 때의 가격·통화·스토어 종류입니다. 이름·연락처 같은 신원 정보와 출석 데이터는 보내지 않고, IP로 위치를 추정하지 않도록 설정했습니다. 이 기록은 결제 문제를 찾고 고치는 데와 앱을 개선하는 데만 씁니다.</p>
 
     <h2>2. 정보의 이용 목적</h2>
     <ul>
       <li>출석 관리 기능 제공(기기 내 처리)</li>
       <li>서비스 운영</li>
       <li>Pro 구매 처리 및 구매 복원</li>
-      <li>결제 오류 파악 및 개선(익명 사용 통계)</li>
+      <li>결제 오류 파악 및 앱 개선(익명 사용 통계)</li>
     </ul>
 
     <h2>3. 제3자 서비스</h2>
@@ -105,14 +105,14 @@
     <p>Pro purchases are processed through the Apple App Store on iPhone and iPad, or Google Play Billing on Android, and RevenueCat is used to manage purchase/restore status. Payment details (e.g., card numbers) are handled by Apple or Google and are not collected or stored by the Developer. Minimal information such as an anonymous identifier may be processed to verify purchase status.</p>
 
     <h3>Usage statistics (anonymous)</h3>
-    <p>The App sends PostHog a record of whether you opened the purchase screen, started a purchase or restore, and how it ended (success, failure or cancel). It includes an anonymous device ID created by the App, the app version, the operating system and your device's region setting. No names, contact details or attendance data are sent, and IP-based location lookup is turned off. These records are used only to find and fix purchase problems.</p>
+    <p>The App sends PostHog a record of whether you opened the App, opened the purchase screen, started a purchase or restore, and how it ended (success, failure or cancel). It includes an anonymous device ID created by the App, the app version, the operating system, your device's language and region settings, and, for a successful purchase, the price, currency and store. No names, contact details or attendance data are sent, and IP-based location lookup is turned off. These records are used only to find and fix purchase problems and to improve the App.</p>
 
     <h2>2. How Information Is Used</h2>
     <ul>
       <li>Providing attendance features (processed on device)</li>
       <li>Operating the service</li>
       <li>Processing Pro purchases and restores</li>
-      <li>Finding and fixing purchase errors (anonymous usage statistics)</li>
+      <li>Finding and fixing purchase errors and improving the App (anonymous usage statistics)</li>
     </ul>
 
     <h2>3. Third-Party Services</h2>
