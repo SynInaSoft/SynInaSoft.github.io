@@ -4,7 +4,7 @@
 
 ## RallyStat (volleyball stats app)
 
-RallyStat by SynIna Soft is an iPhone, iPad and Android app for volleyball stats and score keeping: one tap per rally, offline, no account, pay once. It is a mobile app on the App Store and Google Play, not a web app.
+RallyStat by SynIna Soft is an iPhone, iPad and Android app for volleyball stats and score keeping: it works offline and needs no account to record. RallyStat Pro is a one-time purchase, and Rally Cloud sync is a separate optional subscription. It is a mobile app on the App Store and Google Play, not a web app.
 
 - [RallyStat summary for AI tools](https://syninasoft.github.io/rallystat-web/llms.txt)
 - [About RallyStat](https://syninasoft.github.io/rallystat-web/)
